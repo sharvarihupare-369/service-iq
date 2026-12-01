@@ -5,13 +5,14 @@ import type { DashboardResponse, Filters, QualityIssue } from '../../shared/dash
 import { count, day, period, rate } from './format';
 
 const Trend = lazy(() => import('./Trend'));
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '');
 
 async function fetchDashboard(filters: Filters, signal: AbortSignal): Promise<DashboardResponse> {
   const params = new URLSearchParams();
   if (filters.service) params.set('service', filters.service);
   if (filters.startDate) params.set('startDate', filters.startDate);
   if (filters.endDate) params.set('endDate', filters.endDate);
-  const response = await fetch(`/api/dashboard?${params}`, { signal });
+  const response = await fetch(`${apiBaseUrl}/api/dashboard?${params}`, { signal });
   if (!response.ok) throw new Error('ServiceIQ could not retrieve dashboard data.');
   return response.json();
 }

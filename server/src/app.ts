@@ -3,9 +3,19 @@ import type { Filters } from '../../shared/dashboard.js';
 import { isDate, type Dataset } from './data.js';
 import { buildDashboard } from './dashboard.js';
 
-export function createApp(dataset: Dataset, clientDirectory?: string) {
+export function createApp(dataset: Dataset, clientDirectory?: string, frontendOrigin?: string) {
   const app = express();
   app.disable('x-powered-by');
+
+  if (frontendOrigin) {
+    app.use('/api', (request, response, next) => {
+      response.vary('Origin');
+      if (request.get('Origin') === frontendOrigin) {
+        response.set('Access-Control-Allow-Origin', frontendOrigin);
+      }
+      next();
+    });
+  }
 
   app.get('/api/health', (_request, response) => {
     response.json({ status: 'ok' });

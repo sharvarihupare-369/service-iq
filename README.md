@@ -15,6 +15,8 @@ npm run dev
 
 Open http://127.0.0.1:5173. Vite proxies API requests to Express on port 3001. The project requires no database, credentials, or environment setup.
 
+For a separately hosted API, copy `client/.env.example` to `client/.env` and set `VITE_API_BASE_URL` to the API origin (for example, `https://your-service.onrender.com`, without `/api`). Restart Vite or rebuild the client after changing it. Set `FRONTEND_ORIGIN` on the API service to the exact frontend origin, without a trailing slash, to allow cross-origin browser requests. Vite embeds `VITE_*` values in the client build.
+
 ```bash
 npm run typecheck
 npm run lint
