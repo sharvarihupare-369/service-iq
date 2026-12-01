@@ -10,7 +10,8 @@ const raw: unknown = JSON.parse(readFileSync(new URL('data/service-usage.json', 
 const dataset = processData(raw);
 const clientDirectory = fileURLToPath(new URL('client/dist/', root));
 const port = Number(process.env.PORT ?? 3001);
+const host = process.env.HOST ?? (process.env.PORT ? '0.0.0.0' : '127.0.0.1');
 
-createApp(dataset, clientDirectory).listen(port, '127.0.0.1', () => {
-  console.log(`ServiceIQ API listening at http://127.0.0.1:${port}`);
+createApp(dataset, clientDirectory).listen(port, host, () => {
+  console.log(`ServiceIQ API listening at http://${host}:${port}`);
 });
