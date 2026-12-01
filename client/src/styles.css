@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #17233b;
+  background: #f5f7fb;
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible { outline: 2px solid #5046df; outline-offset: 3px; }
+button, select, summary { cursor: pointer; }
+button:disabled, select:disabled, input:disabled { cursor: default; opacity: .6; }
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10; }
+  .topbar { @apply border-b border-[#e2e7f0] bg-white; }
+  .brand-row { @apply flex h-16 items-center gap-3; }
+  .brand-mark { @apply grid size-9 place-items-center rounded-lg bg-[#5046df] text-white; }
+  .brand { @apply text-lg font-bold tracking-tight; }
+  .brand-divider { @apply ml-1 h-5 w-px bg-[#dce3ee]; }
+  .workspace-label { @apply text-sm text-[#53627a]; }
+  .intro { @apply flex flex-wrap items-end justify-between gap-4 pb-6 pt-8; }
+  .intro h1 { @apply text-3xl font-bold tracking-tight sm:text-4xl; }
+  .intro p { @apply mt-2 text-[#53627a]; }
+  .period { @apply inline-flex items-center gap-2 rounded-lg border border-[#dee5f0] bg-white px-3 py-2 text-sm font-medium text-[#44536c]; }
+  .card { @apply rounded-xl border border-[#e0e6f0] bg-white shadow-[0_1px_2px_#17233b08]; }
+  .toolbar { @apply grid grid-cols-2 items-end gap-3 p-4 sm:grid-cols-[minmax(9rem,1.4fr)_1fr_1fr_auto] sm:gap-4; }
+  .toolbar label, .table-search { @apply block min-w-0 text-sm font-medium text-[#435169]; }
+  .toolbar select, .toolbar input, .table-search input {
+    @apply mt-1.5 min-h-10 w-full min-w-0 rounded-lg border border-[#dce3ee] bg-white px-3 text-sm text-[#17233b];
+  }
+  .select-wrap { @apply relative block; }
+  .select-wrap select { @apply appearance-none pr-8; }
+  .select-wrap svg { @apply pointer-events-none absolute right-3 top-[18px] text-[#566580]; }
+  .reset { @apply min-h-10 justify-self-start rounded-lg px-3 text-sm font-semibold text-[#4137bf] hover:bg-indigo-50 disabled:hover:bg-transparent; }
+  .filter-error { @apply col-span-full text-sm font-medium text-[#a83f2f]; }
+  .results { @apply grid grid-cols-[minmax(0,1fr)] gap-5 py-5; }
+  .kpi-grid { @apply grid gap-4 sm:grid-cols-3; }
+  .kpi { @apply p-4 lg:p-5; }
+  .kpi-label { @apply flex items-center gap-2.5; }
+  .kpi-label h2 { @apply text-sm font-semibold text-[#435169]; }
+  .metric-icon { @apply grid size-9 shrink-0 place-items-center rounded-lg bg-[#eeecff] text-[#5046df]; }
+  .metric-icon.amber { @apply bg-[#fff3dc] text-[#8a570c]; }
+  .metric-icon.rose { @apply bg-[#fcecef] text-[#a63d54]; }
+  .metric-value { @apply mt-3 text-[clamp(1.65rem,3.1vw,2.25rem)] font-bold leading-none tracking-tight; }
+  .metric-context { @apply mt-2 text-sm text-[#53627a]; }
+  .section-head { @apply flex flex-wrap items-center justify-between gap-4 px-5 py-4; }
+  .section-head h2, .status h2, .insight-heading h2 { @apply text-lg font-semibold tracking-tight; }
+  .section-head p, .status p { @apply mt-1 text-sm text-[#53627a]; }
+  .chart { @apply h-[255px] min-w-0 px-2 pb-2 sm:h-[280px] sm:px-4; }
+  .chart-note { @apply px-5 pb-4 text-sm text-[#775017]; }
+  .segments { @apply flex rounded-lg bg-[#eff2f7] p-1; }
+  .segments button { @apply rounded-md px-3 py-1.5 text-sm font-medium text-[#435169]; }
+  .segments button[aria-pressed="true"] { @apply bg-white text-[#4137bf] shadow-sm; }
+  .table-search { @apply w-full sm:w-52; }
+  .table-scroll { @apply overflow-x-auto rounded-b-xl; }
+  table { @apply w-full whitespace-nowrap text-sm; }
+  table thead { @apply bg-[#f6f8fb] text-[#435169]; }
+  table th, table td { @apply px-5 py-3 text-right; }
+  table th { @apply font-semibold; }
+  table th:first-child { @apply text-left; }
+  table tbody th svg { @apply mr-2 inline-block text-[#616f86]; }
+  table tbody tr { @apply border-t border-[#edf0f5]; }
+  table .partial { @apply font-semibold text-[#86510a]; }
+  .quality { @apply flex items-start gap-2.5 px-1 pb-6 pt-1 text-sm text-[#53627a]; }
+  .quality svg { @apply mt-0.5 shrink-0; }
+  .quality h2 { @apply font-semibold text-[#435169]; }
+  .quality summary { @apply mt-1 w-fit font-medium text-[#4137bf]; }
+  .quality ul { @apply mt-2 list-disc pl-5; }
+  .insights { @apply border-[#f1dcb4] bg-[#fffbf2] px-5 py-3; }
+  .insight-heading { @apply flex items-center gap-2 text-[#805014]; }
+  .insight { @apply mt-2 text-sm text-[#603f17]; }
+  .insight p + p { @apply mt-0.5; }
+  .status { @apply my-4 flex flex-wrap items-center gap-3 p-5; }
+  .results .status { @apply my-0; }
+  .primary { @apply rounded-lg bg-[#5046df] px-4 py-2 text-sm font-semibold text-white hover:bg-[#4137bf]; }
+  .empty-chart, .update-state { @apply px-5 py-4 text-sm text-[#53627a]; }
+}
